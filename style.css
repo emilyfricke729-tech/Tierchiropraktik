@@ -4,20 +4,21 @@
 
 
 :root {
-  --flieder:        #f0d8fa;   
-  --flieder-mittel: #e5a2fa;  
-  --flieder-dunkel: #b16bcc;   
-  --flieder-hell:   #FAF0FF;   
-  --rosa:           #F8E0FF;
-  --rosa-hell:      #FEFAFF;   
+  /* Gruen-weissliche Farbpalette */
+  --gruen:        #D4EAD8;   /* helles Gruen (Akzentflaechen, Termin-Chips) */
+  --gruen-mittel: #6FAE7F;   /* Haupt-Gruen (Buttons, Hover) */
+  --gruen-dunkel: #3D7A50;   /* dunkles Gruen (Links, Fokusrahmen) */
+  --gruen-hell:   #EFF8F0;   /* sehr helles Gruen */
+  --gruen-tint:     #DFF2E3;
+  --gruen-weiss:    #F7FCF8;   /* fast weiss mit Gruen-Stich */
   --weiss:          #FFFFFF;
-  --dunkel:         #2D1845;   
-  --text:           #3A2050;   
-  --text-hell:      #8060A0;  
-  --grau:           #F6F0FA;
-  --grau-border:    #E0CEF0;
-  --schatten:       0 2px 16px rgba(176, 96, 208, 0.12);
-  --schatten-hover: 0 6px 24px rgba(176, 96, 208, 0.25);
+  --dunkel:         #1C3A28;   /* dunkles Waldgruen (Header, Footer) */
+  --text:           #2A4A36;
+  --text-hell:      #72907C;
+  --grau:           #F4F9F5;
+  --grau-border:    #D6E5D9;
+  --schatten:       0 2px 16px rgba(80, 150, 100, 0.12);
+  --schatten-hover: 0 6px 24px rgba(80, 150, 100, 0.25);
   --radius:         14px;
   --radius-klein:   8px;
   --transition:     0.25s ease;
@@ -37,7 +38,7 @@ html {
 
 body {
   font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-  background-color: var(--rosa-hell);
+  background-color: var(--gruen-weiss);
   color: var(--text);
   line-height: 1.65;
   min-height: 100vh;
@@ -50,7 +51,7 @@ img {
 }
 
 a {
-  color: var(--flieder-dunkel);
+  color: var(--gruen-dunkel);
   text-decoration: none;
   transition: color var(--transition);
 }
@@ -170,11 +171,11 @@ ul { list-style: none; }
   left: 0;
   background: var(--weiss);
   border-radius: var(--radius);
-  box-shadow: 0 8px 32px rgba(176, 96, 208, 0.22);
+  box-shadow: 0 8px 32px rgba(80, 150, 100, 0.25);
   min-width: 220px;
   z-index: 2000;
   overflow: hidden;
-  border: 1.5px solid var(--flieder);
+  border: 1.5px solid var(--gruen);
 }
 
 .logo-dropdown.offen {
@@ -204,18 +205,18 @@ ul { list-style: none; }
 }
 
 .logo-dropdown a:hover {
-  background: var(--flieder-hell);
+  background: var(--gruen-hell);
   color: var(--text);
 }
 
 .logo-dropdown a.termin-link {
-  background: var(--flieder);
+  background: var(--gruen);
   font-weight: 700;
   color: var(--text);
 }
 
 .logo-dropdown a.termin-link:hover {
-  background: var(--flieder-mittel);
+  background: var(--gruen-mittel);
   color: var(--weiss);
 }
 
@@ -250,26 +251,26 @@ ul { list-style: none; }
 }
 
 .btn-primary {
-  background: var(--flieder-mittel);
+  background: var(--gruen-mittel);
   color: var(--weiss);
-  box-shadow: 0 4px 14px rgba(176, 96, 208, 0.30);
+  box-shadow: 0 4px 14px rgba(80, 150, 100, 0.35);
 }
 
 .btn-primary:hover {
-  background: var(--flieder-dunkel);
+  background: var(--gruen-dunkel);
   color: var(--weiss);
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(176, 96, 208, 0.45);
+  box-shadow: 0 6px 20px rgba(80, 150, 100, 0.45);
 }
 
 .btn-secondary {
   background: var(--weiss);
-  color: var(--flieder-dunkel);
-  border: 2px solid var(--flieder-mittel);
+  color: var(--gruen-dunkel);
+  border: 2px solid var(--gruen-mittel);
 }
 
 .btn-secondary:hover {
-  background: var(--flieder-hell);
+  background: var(--gruen-hell);
   transform: translateY(-2px);
 }
 
@@ -293,7 +294,7 @@ ul { list-style: none; }
 }
 
 .hero {
-  background: linear-gradient(150deg, #FEFAFF 0%, var(--flieder) 50%, var(--rosa) 100%);
+  background: linear-gradient(150deg, #F7FCF8 0%, var(--gruen) 50%, var(--gruen-tint) 100%);
   padding: 80px 20px 60px;
   text-align: center;
   position: relative;
@@ -363,8 +364,8 @@ ul { list-style: none; }
 
 .tier-kachel:hover,
 .tier-kachel.aktiv {
-  background: var(--flieder-hell);
-  border-color: var(--flieder-dunkel);
+  background: var(--gruen-hell);
+  border-color: var(--gruen-dunkel);
   transform: translateY(-4px);
   box-shadow: var(--schatten-hover);
   color: var(--dunkel);
@@ -382,7 +383,7 @@ ul { list-style: none; }
 }
 
 .tier-detail {
-  background: var(--rosa-hell);
+  background: var(--gruen-weiss);
   padding: 50px 20px;
   display: none;
 }
@@ -430,7 +431,7 @@ ul { list-style: none; }
 }
 
 .bild-platzhalter {
-  background: linear-gradient(135deg, var(--flieder-hell), var(--rosa));
+  background: linear-gradient(135deg, var(--gruen-hell), var(--gruen-tint));
   border-radius: var(--radius-klein);
   aspect-ratio: 4/3;
   display: flex;
@@ -441,7 +442,7 @@ ul { list-style: none; }
   font-size: 0.85rem;
   text-align: center;
   padding: 10px;
-  border: 2px dashed var(--flieder-dunkel);
+  border: 2px dashed var(--gruen-dunkel);
 }
 
 .bild-platzhalter .platzhalter-icon {
@@ -457,7 +458,7 @@ ul { list-style: none; }
 }
 
 .profilbild-container {
-  background: linear-gradient(135deg, var(--flieder-hell), var(--rosa));
+  background: linear-gradient(135deg, var(--gruen-hell), var(--gruen-tint));
   border-radius: var(--radius);
   aspect-ratio: 3/4;
   display: flex;
@@ -468,7 +469,7 @@ ul { list-style: none; }
   font-size: 0.9rem;
   text-align: center;
   padding: 20px;
-  border: 3px dashed var(--flieder-dunkel);
+  border: 3px dashed var(--gruen-dunkel);
   box-shadow: var(--schatten);
 }
 
@@ -502,7 +503,7 @@ ul { list-style: none; }
 }
 
 .formular-gruppe label .pflicht {
-  color: var(--flieder-dunkel);
+  color: var(--gruen-dunkel);
   margin-left: 2px;
 }
 
@@ -525,8 +526,8 @@ ul { list-style: none; }
 .formular-gruppe select:focus,
 .formular-gruppe textarea:focus {
   outline: none;
-  border-color: var(--flieder-dunkel);
-  box-shadow: 0 0 0 3px rgba(200, 126, 232, 0.2);
+  border-color: var(--gruen-dunkel);
+  box-shadow: 0 0 0 3px rgba(111, 174, 127, 0.25);
 }
 
 .formular-gruppe textarea {
@@ -563,18 +564,18 @@ ul { list-style: none; }
 
 .radio-option:hover,
 .checkbox-option:hover {
-  background: var(--flieder-hell);
+  background: var(--gruen-hell);
 }
 
 .radio-option input,
 .checkbox-option input {
   width: auto;
-  accent-color: var(--flieder-dunkel);
+  accent-color: var(--gruen-dunkel);
 }
 
 .formular-hinweis {
-  background: var(--flieder-hell);
-  border-left: 4px solid var(--flieder-dunkel);
+  background: var(--gruen-hell);
+  border-left: 4px solid var(--gruen-dunkel);
   padding: 14px 18px;
   border-radius: 0 var(--radius-klein) var(--radius-klein) 0;
   font-size: 0.9rem;
@@ -609,12 +610,12 @@ ul { list-style: none; }
 .schritt:last-child { border-right: none; }
 
 .schritt.aktiv {
-  background: var(--flieder);
+  background: var(--gruen);
   color: var(--dunkel);
 }
 
 .schritt.erledigt {
-  background: var(--flieder-dunkel);
+  background: var(--gruen-dunkel);
   color: var(--weiss);
 }
 
@@ -689,7 +690,7 @@ ul { list-style: none; }
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--flieder-hell), var(--rosa));
+  background: linear-gradient(135deg, var(--gruen-hell), var(--gruen-tint));
   padding: 20px;
 }
 
@@ -697,7 +698,7 @@ ul { list-style: none; }
   background: var(--weiss);
   border-radius: var(--radius);
   padding: 50px 40px;
-  box-shadow: 0 20px 60px rgba(200, 126, 232, 0.3);
+  box-shadow: 0 20px 60px rgba(61, 122, 80, 0.3);
   width: 100%;
   max-width: 420px;
   text-align: center;
@@ -732,7 +733,7 @@ ul { list-style: none; }
 }
 
 .admin-header h1 {
-  color: var(--flieder);
+  color: var(--gruen);
   font-size: 1.3rem;
 }
 
@@ -758,8 +759,8 @@ ul { list-style: none; }
 }
 
 .admin-tab.aktiv {
-  color: var(--flieder-dunkel);
-  border-bottom-color: var(--flieder-dunkel);
+  color: var(--gruen-dunkel);
+  border-bottom-color: var(--gruen-dunkel);
 }
 
 .admin-inhalt {
@@ -796,8 +797,8 @@ ul { list-style: none; }
 }
 
 .ansicht-btn.aktiv {
-  background: var(--flieder);
-  border-color: var(--flieder-dunkel);
+  background: var(--gruen);
+  border-color: var(--gruen-dunkel);
   color: var(--dunkel);
 }
 
@@ -818,8 +819,8 @@ ul { list-style: none; }
 }
 
 .kalender-nav button:hover {
-  background: var(--flieder-hell);
-  border-color: var(--flieder-dunkel);
+  background: var(--gruen-hell);
+  border-color: var(--gruen-dunkel);
 }
 
 .kalender-nav .kalender-titel {
@@ -845,7 +846,7 @@ ul { list-style: none; }
 .kalender-tag-kopf {
   padding: 12px;
   text-align: center;
-  color: var(--flieder-hell);
+  color: var(--gruen-hell);
   font-weight: 700;
   font-size: 0.85rem;
   letter-spacing: 0.05em;
@@ -868,11 +869,11 @@ ul { list-style: none; }
 }
 
 .kalender-zelle:hover {
-  background: var(--rosa-hell);
+  background: var(--gruen-weiss);
 }
 
 .kalender-zelle.heute {
-  background: var(--flieder-hell);
+  background: var(--gruen-hell);
 }
 
 .kalender-zelle.anderer-monat {
@@ -887,7 +888,7 @@ ul { list-style: none; }
 }
 
 .kalender-termin {
-  background: var(--flieder);
+  background: var(--gruen);
   border-radius: 4px;
   padding: 3px 6px;
   font-size: 0.72rem;
@@ -902,14 +903,14 @@ ul { list-style: none; }
 }
 
 .kalender-termin:hover {
-  background: var(--flieder-dunkel);
+  background: var(--gruen-dunkel);
   color: var(--weiss);
 }
 
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(58, 32, 64, 0.6);
+  background: rgba(28, 58, 40, 0.6);
   z-index: 2000;
   display: flex;
   align-items: center;
@@ -931,7 +932,7 @@ ul { list-style: none; }
   padding: 36px;
   max-width: 520px;
   width: 100%;
-  box-shadow: 0 20px 60px rgba(58, 32, 64, 0.4);
+  box-shadow: 0 20px 60px rgba(28, 58, 40, 0.4);
   transform: scale(0.95);
   transition: transform var(--transition);
   position: relative;
@@ -988,7 +989,7 @@ ul { list-style: none; }
 
 .termin-tabelle th {
   background: var(--dunkel);
-  color: var(--flieder-hell);
+  color: var(--gruen-hell);
   padding: 14px 16px;
   text-align: left;
   font-size: 0.85rem;
@@ -1002,7 +1003,7 @@ ul { list-style: none; }
 }
 
 .termin-tabelle tr:hover td {
-  background: var(--rosa-hell);
+  background: var(--gruen-weiss);
 }
 
 .status-badge {
@@ -1019,7 +1020,7 @@ ul { list-style: none; }
 
 footer {
   background: var(--dunkel);
-  color: var(--flieder-hell);
+  color: var(--gruen-hell);
   padding: 50px 20px 30px;
   margin-top: 60px;
 }
@@ -1037,14 +1038,14 @@ footer {
 }
 
 .footer-spalte h4 {
-  color: var(--flieder);
+  color: var(--gruen);
   margin-bottom: 14px;
   font-size: 1rem;
 }
 
 .footer-spalte a {
   display: block;
-  color: var(--flieder-hell);
+  color: var(--gruen-hell);
   font-size: 0.9rem;
   margin-bottom: 8px;
   opacity: 0.85;
@@ -1052,7 +1053,7 @@ footer {
 
 .footer-spalte a:hover {
   opacity: 1;
-  color: var(--flieder);
+  color: var(--gruen);
 }
 
 .footer-spalte p {
@@ -1062,7 +1063,7 @@ footer {
 }
 
 .footer-bottom {
-  border-top: 1px solid rgba(232, 172, 250, 0.2);
+  border-top: 1px solid rgba(212, 234, 216, 0.2);
   padding-top: 24px;
   text-align: center;
   font-size: 0.85rem;
@@ -1197,6 +1198,6 @@ footer {
 }
 @media (max-width: 768px) {
   .behandlung-grid {
-    grid-template-columns: 1fr; /* Wechselt auf smartphones automatisch zu einer Spalte *\
+    grid-template-columns: 1fr; /* Wechselt auf Smartphones automatisch zu einer Spalte */
   }
 }

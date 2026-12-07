@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Online Termin buchen bei Dennis Meyer – Ganzheitliche Pferdetherapie, Physiotherapie und Osteopathie. Einfach und schnell." />
-  <title>Termin buchen – Dennis Meyer Pferdetherapie</title>
+  <title>Termin buchen – Dennis Meyer Tierheilpraxis</title>
   <link rel="stylesheet" href="style.css" />
   <style>
    
@@ -27,12 +27,12 @@
       user-select: none;
     }
     .zeitslot:hover:not(.belegt) {
-      border-color: var(--flieder-dunkel);
-      background: var(--flieder-hell);
+      border-color: var(--gruen-dunkel);
+      background: var(--gruen-hell);
     }
     .zeitslot.ausgewaehlt {
-      background: var(--flieder);
-      border-color: var(--flieder-dunkel);
+      background: var(--gruen);
+      border-color: var(--gruen-dunkel);
       color: var(--dunkel);
     }
     .zeitslot.belegt {
@@ -68,12 +68,12 @@
       font-size: 0.9rem;
     }
     .tier-option:hover {
-      border-color: var(--flieder-dunkel);
-      background: var(--flieder-hell);
+      border-color: var(--gruen-dunkel);
+      background: var(--gruen-hell);
     }
     .tier-option.ausgewaehlt {
-      border-color: var(--flieder-dunkel);
-      background: var(--flieder);
+      border-color: var(--gruen-dunkel);
+      background: var(--gruen);
     }
     .tier-option .tier-emoji {
       font-size: 2rem;
@@ -109,13 +109,13 @@
       color: var(--dunkel);
     }
     .datenschutz-box {
-      background: var(--flieder-hell);
+      background: var(--gruen-hell);
       border-radius: var(--radius-klein);
       padding: 16px 18px;
       font-size: 0.88rem;
       color: var(--text);
       margin-bottom: 20px;
-      border-left: 4px solid var(--flieder-dunkel);
+      border-left: 4px solid var(--gruen-dunkel);
     }
     .fehler-hinweis {
       color: #cf594c;
@@ -139,7 +139,7 @@
 <body>
 
   <div class="notfall-banner" role="alert">
-     Bei einem Notfall oder dringenden Beschwerden bitte sofort einen <strong>Tierarzt</strong> aufsuchen!
+     Bei einem Notfall oder dringenden Beschwerden bitte sofort einen <strong>Tierarzt</strong>$2ufsuchen!
   </div>
 
   <nav class="navbar" aria-label="Hauptnavigation">
@@ -151,20 +151,20 @@
         </div>
         <div class="logo-text-block">
           <span class="logo-text-name">Dennis Meyer</span>
-          <span class="logo-text-sub">Ganzheitliche Pferdetherapie</span>
+          <span class="logo-text-sub">Tierheilpraxis</span>
         </div>
         <div class="logo-dropdown" id="logo-dropdown" role="menu">
-          <a href="index.html" role="menuitem"> Start</a>
-          <a href="ueber-mich.html" role="menuitem"> Über mich</a>
-          <a href="kontakt.html" role="menuitem"> Kontakt</a>
-          <a href="impressum.html" role="menuitem"> Impressum</a>
-          <a href="termin.html" class="termin-link" role="menuitem"> Termin buchen</a>
+          <a href="index.html" role="menuitem">Start</a>
+          <a href="ueber-mich.html" role="menuitem">ueber mich</a>
+          <a href="kontakt.html" role="menuitem">Kontakt</a>
+          <a href="impressum.html" role="menuitem">Impressum</a>
+          <a href="termin.html" class="termin-link" role="menuitem">Termin buchen</a>
         </div>
       </div>
     </div>
   </nav>
 
-  <div style="background:linear-gradient(135deg,var(--flieder-hell),var(--rosa));padding:40px 20px 30px;text-align:center;">
+  <div style="background:linear-gradient(135deg,var(--gruen-hell),var(--gruen-tint));padding:40px 20px 30px;text-align:center;">
     <h1 style="margin-bottom:0.5rem">Termin online buchen</h1>
     <p style="color:var(--text-hell);max-width:550px;margin:0 auto">
       Füllen Sie das Formular in wenigen Schritten aus. Sie erhalten eine Bestätigung per E-Mail oder Telefon.
@@ -181,10 +181,10 @@
         <div class="schritt" id="schritt-label-4">4 · Bestätigung</div>
       </div>
 
-      <p class="pflichtfeld-hinweis">Felder mit <span style="color:var(--flieder-dunkel)">*</span> sind Pflichtfelder.</p>
+      <p class="pflichtfeld-hinweis">Felder mit <span style="color:var(--gruen-dunkel)">*</span>$2ind Pflichtfelder.</p>
 
       <div class="formular-schritt aktiv" id="schritt-1" aria-labelledby="schritt-label-1">
-        <h2 style="margin-bottom:1.5rem">🐾 Schritt 1: Ihr Tier &amp; das Problem</h2>
+        <h2 style="margin-bottom:1.5rem">$2chritt 1: Ihr Tier &amp; das Problem</h2>
 
         <div class="formular-gruppe">
           <label>Tierart auswählen <span class="pflicht">*</span></label>
@@ -208,7 +208,7 @@
           </div>
           <div class="formular-gruppe">
             <label for="tier-rasse">Rasse / Typ</label>
-            <input type="text" id="tier-rasse" name="tier-rasse" placeholder="z. B. Labrador, Warmblut, ..." autocomplete="off" />
+            <input type="text" id="tier-rasse" name="tier-rasse" placeholder="z. B. Hannoveraner, Oldenburger..." autocomplete="off" />
           </div>
         </div>
 
@@ -227,19 +227,19 @@
           <label>Verhalten des Tieres <span class="pflicht">*</span> <span style="font-weight:400;font-size:0.85rem">(Mehrfachauswahl möglich)</span></label>
           <div class="checkbox-gruppe" role="group" aria-label="Verhalten des Tieres">
             <label class="checkbox-option">
-              <input type="checkbox" name="verhalten" value="freundlich" />  Freundlich
+              <input type="checkbox" name="verhalten" value="freundlich" />Freundlich
             </label>
             <label class="checkbox-option">
-              <input type="checkbox" name="verhalten" value="scheu" />  Scheu / Ängstlich
+              <input type="checkbox" name="verhalten" value="scheu" />Scheu / Ängstlich
             </label>
             <label class="checkbox-option">
-              <input type="checkbox" name="verhalten" value="beisst" />  Beißt / Schnappt
+              <input type="checkbox" name="verhalten" value="beisst" />Beißt / Schnappt
             </label>
             <label class="checkbox-option">
-              <input type="checkbox" name="verhalten" value="tritt" />  Tritt / Schlägt aus
+              <input type="checkbox" name="verhalten" value="tritt" />Tritt / Schlägt aus
             </label>
             <label class="checkbox-option">
-              <input type="checkbox" name="verhalten" value="unberechenbar" />  Unberechenbar
+              <input type="checkbox" name="verhalten" value="unberechenbar" />unberechenbar
             </label>
           </div>
           <p class="fehler-hinweis" id="fehler-verhalten">Bitte geben Sie das Verhalten Ihres Tieres an.</p>
@@ -260,13 +260,13 @@
           <label>War das Tier bereits beim Tierarzt deswegen?</label>
           <div class="radio-gruppe" role="group" aria-label="Tierarzt besucht">
             <label class="radio-option">
-              <input type="radio" name="tierarzt" value="ja" /> Ja
+              <input type="radio" name="tierarzt" value="ja" />Ja
             </label>
             <label class="radio-option">
-              <input type="radio" name="tierarzt" value="nein" /> Nein
+              <input type="radio" name="tierarzt" value="nein" />Nein
             </label>
             <label class="radio-option">
-              <input type="radio" name="tierarzt" value="geplant" /> Noch geplant
+              <input type="radio" name="tierarzt" value="geplant" />noch geplant
             </label>
           </div>
         </div>
@@ -280,7 +280,7 @@
       </div>
 
       <div class="formular-schritt" id="schritt-2" aria-labelledby="schritt-label-2">
-        <h2 style="margin-bottom:1.5rem"> Schritt 2: Wunschdatum &amp; Uhrzeit</h2>
+        <h2 style="margin-bottom:1.5rem">$2chritt 2: Wunschdatum &amp; Uhrzeit</h2>
 
         <div class="formular-hinweis">
            Die angezeigten Zeitslots sind Beispiele. Nach Ihrer Anfrage melde ich mich persönlich zur Terminbestätigung.
@@ -340,7 +340,7 @@
       </div>
 
       <div class="formular-schritt" id="schritt-3" aria-labelledby="schritt-label-3">
-        <h2 style="margin-bottom:1.5rem"> Schritt 3: Ihre Kontaktdaten <small style="font-size:0.75rem;font-weight:400;color:var(--text-hell)">(Tierhalter / Besitzer)</small></h2>
+        <h2 style="margin-bottom:1.5rem">$2chritt 3: Ihre Kontaktdaten <small style="font-size:0.75rem;font-weight:400;color:var(--text-hell)">(Tierhalter / Besitzer)</small></h2>
 
         <div class="formular-hinweis">
            Ihre Daten werden ausschließlich zur Terminbestätigung verwendet und DSGVO-konform verarbeitet.
@@ -364,13 +364,13 @@
           <label>Bevorzugte Kontaktmethode für die Bestätigung <span class="pflicht">*</span></label>
           <div class="radio-gruppe" id="kontakt-methode" role="group" aria-label="Kontaktmethode">
             <label class="radio-option">
-              <input type="radio" name="kontakt-methode" value="email" id="methode-email" /> ✉️ E-Mail
+              <input type="radio" name="kontakt-methode" value="email" id="methode-email" />$2-Mail
             </label>
             <label class="radio-option">
-              <input type="radio" name="kontakt-methode" value="telefon" id="methode-telefon" /> 📞 Telefon
+              <input type="radio" name="kontakt-methode" value="telefon" id="methode-telefon" />$2elefon
             </label>
             <label class="radio-option">
-              <input type="radio" name="kontakt-methode" value="beide" id="methode-beide" /> Beides
+              <input type="radio" name="kontakt-methode" value="beide" id="methode-beide" />$2eides
             </label>
           </div>
           <p class="fehler-hinweis" id="fehler-kontakt-methode">Bitte wählen Sie eine Kontaktmethode.</p>
@@ -402,7 +402,7 @@
           <label class="checkbox-option" style="align-items:flex-start;gap:12px;background:var(--grau);padding:14px 16px;">
             <input type="checkbox" id="dsgvo-zustimmung" name="dsgvo-zustimmung" style="margin-top:3px" />
             <span style="font-size:0.9rem">
-              Ich habe die <a href="impressum.html#datenschutz" target="_blank">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten zur Terminvereinbarung zu. <span style="color:var(--flieder-dunkel)">*</span>
+              Ich habe die <a href="impressum.html#datenschutz" target="_blank">Datenschutzerklärung</a>$2elesen und stimme der Verarbeitung meiner Daten zur Terminvereinbarung zu. <span style="color:var(--gruen-dunkel)">*</span>
             </span>
           </label>
           <p class="fehler-hinweis" id="fehler-dsgvo">Bitte stimmen Sie der Datenschutzerklärung zu.</p>
@@ -415,10 +415,10 @@
       </div>
 
       <div class="formular-schritt" id="schritt-4" aria-labelledby="schritt-label-4">
-        <h2 style="margin-bottom:1.5rem"> Schritt 4: Zusammenfassung &amp; Absenden</h2>
+        <h2 style="margin-bottom:1.5rem">$2chritt 4: Zusammenfassung &amp; Absenden</h2>
 
         <div class="karte" style="margin-bottom:24px">
-          <h3 style="margin-bottom:14px;color:var(--flieder-dunkel)"> Tier &amp; Problem</h3>
+          <h3 style="margin-bottom:14px;color:var(--gruen-dunkel)">$2ier &amp; Problem</h3>
           <table class="zusammenfassung-tabelle">
             <tr><td>Tierart</td><td id="zsf-tierart">–</td></tr>
             <tr><td>Name des Tieres</td><td id="zsf-tiername">–</td></tr>
@@ -430,7 +430,7 @@
         </div>
 
         <div class="karte" style="margin-bottom:24px">
-          <h3 style="margin-bottom:14px;color:var(--flieder-dunkel)"> Termin &amp; Ort</h3>
+          <h3 style="margin-bottom:14px;color:var(--gruen-dunkel)">$2ermin &amp; Ort</h3>
           <table class="zusammenfassung-tabelle">
             <tr><td>Wunschdatum</td><td id="zsf-datum">–</td></tr>
             <tr><td>Uhrzeit</td><td id="zsf-uhrzeit">–</td></tr>
@@ -439,7 +439,7 @@
         </div>
 
         <div class="karte" style="margin-bottom:24px">
-          <h3 style="margin-bottom:14px;color:var(--flieder-dunkel)"> Ihre Daten (Tierhalter)</h3>
+          <h3 style="margin-bottom:14px;color:var(--gruen-dunkel)">Ihre Daten (Tierhalter)</h3>
           <table class="zusammenfassung-tabelle">
             <tr><td>Name</td><td id="zsf-name">–</td></tr>
             <tr><td>E-Mail</td><td id="zsf-email">–</td></tr>
@@ -476,7 +476,7 @@
             <li>Er kommt zur vereinbarten Zeit direkt zu Ihrem Pferd</li>
           </ol>
         </div>
-        <a href="index.html" class="btn btn-primary btn-gross">🏠 Zurück zur Startseite</a>
+        <a href="index.html" class="btn btn-primary btn-gross">Zurück zur Startseite</a>
       </div>
 
     </div>
@@ -487,7 +487,7 @@
     <div class="footer-inner">
       <div class="footer-grid">
         <div class="footer-spalte">
-          <h4> Dennis Meyer</h4>
+          <h4>$2ennis Meyer</h4>
           <p>Dennis Meyer</p>
           <p>Ganzheitliche Pferdetherapie – Physiotherapie und Osteopathie.</p>
         </div>
@@ -510,9 +510,9 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p> Chiropraktik ersetzt keine tierärztliche Behandlung. Bei Notfällen sofort zum Tierarzt.</p>
-        <p style="margin-top:10px">© 2026 Tierchiropraktik Dennis Meyer · <a href="impressum.html" style="color:var(--flieder)">Impressum</a> · <a href="impressum.html#datenschutz" style="color:var(--flieder)">Datenschutz</a></p>
-        <p style="margin-top:8px;font-size:0.72rem;opacity:0.35"><a href="admin.html" style="color:inherit">⚙</a></p>
+        <p>$2hiropraktik ersetzt keine tierärztliche Behandlung. Bei Notfällen sofort zum Tierarzt.</p>
+        <p style="margin-top:10px">© 2026 Tierchiropraktik Dennis Meyer · <a href="impressum.html" style="color:var(--gruen)">Impressum</a> · <a href="impressum.html#datenschutz" style="color:var(--gruen)">Datenschutz</a></p>
+        <p style="margin-top:8px;font-size:0.72rem;opacity:0.35"><a href="admin.html" style="color:inherit">Admin</a></p>
       </div>
     </div>
   </footer>

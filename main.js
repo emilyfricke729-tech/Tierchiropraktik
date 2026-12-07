@@ -305,7 +305,7 @@ function zusammenfassungFuellen() {
 
 function terminAbsenden() {
   const btn = document.getElementById('absenden-btn');
-  if (btn) { btn.disabled = true; btn.textContent = '⏳ Wird gespeichert ...'; }
+  if (btn) { btn.disabled = true; btn.textContent = 'Wird gespeichert ...'; }
 
   const verhalten = Array.from(document.querySelectorAll('input[name="verhalten"]:checked')).map(c => c.value);
   const str = document.getElementById('adresse-strasse')?.value || '';
@@ -578,7 +578,7 @@ function kalenderTag() {
     slots.forEach(t => {
       html += `<div class="kalender-termin" onclick="terminDetail('${t.id}')" style="font-size:0.85rem;padding:8px 10px">
         ${t.uhrzeit} Uhr · <strong>${t.tiername}</strong><br>
-        <span style="font-weight:400;color:var(--text-hell)">👤 ${t.vorname} ${t.nachname} · ${t.adresse?.split(',')[0] || ''}</span>
+        <span style="font-weight:400;color:var(--text-hell)">${t.vorname} ${t.nachname} · ${t.adresse?.split(',')[0] || ''}</span>
       </div>`;
     });
     html += `</div>`;
@@ -598,32 +598,31 @@ function terminDetail(id) {
   const t = getTermine().find(x => x.id === id);
   if (!t) return;
 
-  const verhSym  = { freundlich:'😊', scheu:'😟', beisst:'🦷', kratzt:'🐾', tritt:'🦶', unberechenbar:'⚠️' };
-  const verhAnz  = t.verhalten ? t.verhalten.split(', ').map(v => `${verhSym[v]||''} ${v}`).join(' · ') : '–';
-  const statAnz  = { neu:'🔔 Neu', bestaetigt:'✅ Bestätigt', abgesagt:'❌ Abgesagt' };
+  const verhAnz  = t.verhalten ? t.verhalten.split(', ').join(' · ') : '–';
+  const statAnz  = { neu:'Neu', bestaetigt:'Bestätigt', abgesagt:'Abgesagt' };
 
   document.getElementById('modal-inhalt').innerHTML = `
-    <div class="termin-detail-zeile"><span class="detail-label">📅 Datum</span><span class="detail-wert">${wochentag(t.datum)}, ${datumAnzeigen(t.datum)} um ${t.uhrzeit} Uhr</span></div>
-    <div class="termin-detail-zeile"><span class="detail-label">🐴 Pferd</span><span class="detail-wert">${t.tiername}${t.rasse ? ' ('+t.rasse+')' : ''}${t.alter ? ' · '+t.alter : ''}</span></div>
-    <div class="termin-detail-zeile"><span class="detail-label">📏 Größe/Gewicht</span><span class="detail-wert">${t.groesse||'–'}</span></div>
-    <div class="termin-detail-zeile"><span class="detail-label">⚠️ Verhalten</span><span class="detail-wert">${verhAnz}</span></div>
-    <div class="termin-detail-zeile"><span class="detail-label">🩺 Beschwerden</span><span class="detail-wert">${t.problem||'–'}</span></div>
-    <div class="termin-detail-zeile"><span class="detail-label">⏱ Seit wann</span><span class="detail-wert">${t.seitWann||'–'}</span></div>
-    <div class="termin-detail-zeile"><span class="detail-label">📍 Adresse</span><span class="detail-wert">${t.adresse||'–'}</span></div>
-    <div class="termin-detail-zeile"><span class="detail-label">🗺 Anfahrt</span><span class="detail-wert">${t.anfahrt||'–'}</span></div>
-    <div class="termin-detail-zeile"><span class="detail-label">👤 Besitzer</span><span class="detail-wert">${t.vorname} ${t.nachname}</span></div>
-    <div class="termin-detail-zeile"><span class="detail-label">✉️ E-Mail</span><span class="detail-wert">${t.email||'–'}</span></div>
-    <div class="termin-detail-zeile"><span class="detail-label">📞 Telefon</span><span class="detail-wert">${t.telefon||'–'}</span></div>
-    <div class="termin-detail-zeile"><span class="detail-label">🕐 Erreichbar</span><span class="detail-wert">${t.erreichbar||'–'}</span></div>
-    <div class="termin-detail-zeile"><span class="detail-label">📊 Status</span><span class="detail-wert">${statAnz[t.status]||t.status}</span></div>
-    ${t.notiz ? `<div class="termin-detail-zeile"><span class="detail-label">📝 Notiz</span><span class="detail-wert">${t.notiz}</span></div>` : ''}
-    <div class="termin-detail-zeile"><span class="detail-label">🕓 Erstellt</span><span class="detail-wert">${new Date(t.erstellt).toLocaleString('de-DE')}</span></div>
+    <div class="termin-detail-zeile"><span class="detail-label">Datum</span><span class="detail-wert">${wochentag(t.datum)}, ${datumAnzeigen(t.datum)} um ${t.uhrzeit} Uhr</span></div>
+    <div class="termin-detail-zeile"><span class="detail-label">Pferd</span><span class="detail-wert">${t.tiername}${t.rasse ? ' ('+t.rasse+')' : ''}${t.alter ? ' · '+t.alter : ''}</span></div>
+    <div class="termin-detail-zeile"><span class="detail-label">Größe/Gewicht</span><span class="detail-wert">${t.groesse||'–'}</span></div>
+    <div class="termin-detail-zeile"><span class="detail-label">Verhalten</span><span class="detail-wert">${verhAnz}</span></div>
+    <div class="termin-detail-zeile"><span class="detail-label">Beschwerden</span><span class="detail-wert">${t.problem||'–'}</span></div>
+    <div class="termin-detail-zeile"><span class="detail-label">Seit wann</span><span class="detail-wert">${t.seitWann||'–'}</span></div>
+    <div class="termin-detail-zeile"><span class="detail-label">Adresse</span><span class="detail-wert">${t.adresse||'–'}</span></div>
+    <div class="termin-detail-zeile"><span class="detail-label">Anfahrt</span><span class="detail-wert">${t.anfahrt||'–'}</span></div>
+    <div class="termin-detail-zeile"><span class="detail-label">Besitzer</span><span class="detail-wert">${t.vorname} ${t.nachname}</span></div>
+    <div class="termin-detail-zeile"><span class="detail-label">E-Mail</span><span class="detail-wert">${t.email||'–'}</span></div>
+    <div class="termin-detail-zeile"><span class="detail-label">Telefon</span><span class="detail-wert">${t.telefon||'–'}</span></div>
+    <div class="termin-detail-zeile"><span class="detail-label">Erreichbar</span><span class="detail-wert">${t.erreichbar||'–'}</span></div>
+    <div class="termin-detail-zeile"><span class="detail-label">Status</span><span class="detail-wert">${statAnz[t.status]||t.status}</span></div>
+    ${t.notiz ? `<div class="termin-detail-zeile"><span class="detail-label">Notiz</span><span class="detail-wert">${t.notiz}</span></div>` : ''}
+    <div class="termin-detail-zeile"><span class="detail-label">Erstellt</span><span class="detail-wert">${new Date(t.erstellt).toLocaleString('de-DE')}</span></div>
   `;
 
   document.getElementById('modal-aktionen').innerHTML = `
-    ${t.status !== 'bestaetigt' ? `<button class="btn btn-klein btn-best" onclick="terminStatusAendern('${id}','bestaetigt')">✅ Bestätigen</button>` : ''}
-    ${t.status !== 'abgesagt'   ? `<button class="btn btn-klein btn-abges" onclick="terminStatusAendern('${id}','abgesagt')">❌ Absagen</button>` : ''}
-    <button class="btn btn-klein btn-del" onclick="terminLoeschen('${id}')">🗑 Löschen</button>
+    ${t.status !== 'bestaetigt' ? `<button class="btn btn-klein btn-best" onclick="terminStatusAendern('${id}','bestaetigt')">Bestätigen</button>` : ''}
+    ${t.status !== 'abgesagt'   ? `<button class="btn btn-klein btn-abges" onclick="terminStatusAendern('${id}','abgesagt')">Absagen</button>` : ''}
+    <button class="btn btn-klein btn-del" onclick="terminLoeschen('${id}')">Löschen</button>
     <button class="btn btn-klein" style="background:var(--grau-border)" onclick="modalZu()">Schließen</button>
   `;
 
@@ -698,9 +697,9 @@ function tabelleDarstellen(liste) {
   }
 
   const badge = {
-    neu:        '<span class="status-badge status-neu">🔔 Neu</span>',
-    bestaetigt: '<span class="status-badge status-best">✅ Bestätigt</span>',
-    abgesagt:   '<span class="status-badge status-abges">❌ Abgesagt</span>'
+    neu:        '<span class="status-badge status-neu">Neu</span>',
+    bestaetigt: '<span class="status-badge status-best">Bestätigt</span>',
+    abgesagt:   '<span class="status-badge status-abges">Abgesagt</span>'
   };
 
   tbody.innerHTML = liste.map(t => `
@@ -713,10 +712,10 @@ function tabelleDarstellen(liste) {
       <td style="white-space:nowrap">${(t.adresse||'').split(',').slice(-1)[0]?.trim()||'–'}</td>
       <td>${badge[t.status]||t.status}</td>
       <td style="white-space:nowrap">
-        <button class="btn-klein btn-best"  onclick="terminDetail('${t.id}')" title="Details">🔍</button>
-        ${t.status !== 'bestaetigt' ? `<button class="btn-klein btn-best"  onclick="terminStatusAendern('${t.id}','bestaetigt')">✅</button>` : ''}
-        ${t.status !== 'abgesagt'   ? `<button class="btn-klein btn-abges" onclick="terminStatusAendern('${t.id}','abgesagt')">❌</button>` : ''}
-        <button class="btn-klein btn-del" onclick="terminLoeschen('${t.id}')">🗑</button>
+        <button class="btn-klein btn-best"  onclick="terminDetail('${t.id}')" title="Details">Details</button>
+        ${t.status !== 'bestaetigt' ? `<button class="btn-klein btn-best"  onclick="terminStatusAendern('${t.id}','bestaetigt')">Bestätigen</button>` : ''}
+        ${t.status !== 'abgesagt'   ? `<button class="btn-klein btn-abges" onclick="terminStatusAendern('${t.id}','abgesagt')">Absagen</button>` : ''}
+        <button class="btn-klein btn-del" onclick="terminLoeschen('${t.id}')">Löschen</button>
       </td>
     </tr>
   `).join('');
@@ -742,7 +741,7 @@ function neuTerminSpeichern() {
   const status = document.getElementById('neu-status')?.value || 'bestaetigt';
 
   if (status !== 'abgesagt' && istDoppelbuchung(datum, uhrzeit)) {
-    if (!confirm(`⚠️ ${datumAnzeigen(datum)} um ${uhrzeit} Uhr ist bereits belegt.\nTrotzdem speichern?`)) return;
+    if (!confirm(`${datumAnzeigen(datum)} um ${uhrzeit} Uhr ist bereits belegt.\nTrotzdem speichern?`)) return;
   }
 
   const t = {
