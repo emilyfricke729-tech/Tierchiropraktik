@@ -1201,3 +1201,49 @@ footer {
     grid-template-columns: 1fr; /* Wechselt auf Smartphones automatisch zu einer Spalte */
   }
 }
+
+/* Logo-Slogan (Hero + Footer) */
+.hero-tagline {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gruen-dunkel);
+  margin-bottom: 1.2rem;
+}
+
+.footer-tagline {
+  font-style: italic;
+  font-size: 0.85rem;
+  opacity: 0.75;
+  margin-bottom: 10px;
+}
+
+/* Zertifikat auf der Ueber-mich-Seite */
+.zertifikat-figure {
+  margin: 28px 0 0;
+}
+
+.zertifikat-figure a {
+  display: inline-block;
+}
+
+.zertifikat-figure img {
+  max-width: 320px;
+  width: 100%;
+  border-radius: var(--radius);
+  box-shadow: var(--schatten);
+  border: 1px solid var(--grau-border);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.zertifikat-figure a:hover img {
+  transform: translateY(-3px);
+  box-shadow: var(--schatten-hover);
+}
+
+.zertifikat-figure figcaption {
+  font-size: 0.85rem;
+  color: var(--text-hell);
+  margin-top: 8px;
+}
